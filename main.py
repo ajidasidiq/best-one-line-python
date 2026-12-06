@@ -9,7 +9,7 @@ so the line restores it with + '==' before decoding. No website, no
 secret, no dependencies — jwt.io in one line, straight from the stdlib.
 """
 
-ENTRY = "print(__import__('json').dumps(__import__('json').loads(__import__('base64').urlsafe_b64decode(input().split('.')[1]+'==')),indent=2))"
+ENTRY = "print((j:=__import__('json')).dumps(j.loads(__import__('base64').urlsafe_b64decode(input().split('.')[1]+'==')),indent=2))"
 
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(ENTRY)
